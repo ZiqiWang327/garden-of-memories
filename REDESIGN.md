@@ -1,31 +1,11 @@
-# Mochi's Garden 场景改造
+# Mochi's Garden scene redesign
 
-本次在原有 V5 Three.js / MediaPipe 项目上优化视觉及交互。原页面备份位于 `backup-before-redesign/index.html`。
+The V5 Three.js / MediaPipe project was updated in place. The original page is preserved at `backup-before-redesign/index.html`. This historical backup is intentionally unchanged and is not loaded by the current website.
 
-## 修改文件
+The garden contains rolling terrain, an instanced blue-white flower field, fog, distant hills, a softly lit memorial stone, birds and particles. Open Palm creates a bloom wave, Pinch moves a flower toward the memorial, Point opens Mochi's memory, and Closed Fist releases rising blessings. The English localization retains this scene, its assets, gestures, recognition thresholds and animation timings.
 
-- `index.html`：页面入口、紧凑工具栏、摄像头和画质控件、原有 Mochi 回忆卡片。
-- `garden.css`：半透明悬浮界面、响应式布局、回忆背景虚化。
-- `garden.js`：连续起伏地形、蓝白实例化花海、蓝雾、远山、纪念石、鸟群、粒子及四种手势动画；保留本地 MediaPipe 识别并增加关闭摄像头、失败清理、防重复触发。
-- `mediapipe/vision_bundle.mjs`：从项目自带的同版本 package 目录补齐原代码引用的模块。WASM 和手部模型的相对路径保留。
-- `serve.cjs`：无需安装依赖的 Node.js 本机静态服务器。
+Run `node serve.cjs` and visit http://127.0.0.1:8080 . The root directory is compatible with the existing GitHub Pages deployment. Camera recognition needs HTTPS or localhost and camera permission. Three.js and Bloom load from esm.sh; MediaPipe uses the existing local module, WASM and model paths.
 
-## 本地运行
+Auto quality can fall back to Smooth on narrow screens or sustained low frame rates. Smooth uses 6,500 flowers, 140 ambient particles and 48 blessing particles with Bloom and shadows disabled. High uses 14,500 flowers, 360 ambient particles and 110 blessing particles. Flower instances share geometry and use vertex animation for wind and the bloom wave.
 
-在此仓库目录运行 `node serve.cjs`，然后访问 http://127.0.0.1:8080 。若提示 EADDRINUSE，说明 8080 已被占用，先检查现有服务。摄像头需要 localhost 或 HTTPS，以及用户授予相机权限。Three.js 和可选 Bloom 模块仍从 esm.sh 加载，需要联网。GitHub Pages 应发布本仓库根目录，不能只上传 HTML 或 ZIP。
-
-## 性能选项
-
-自动画质在窄屏或持续低帧率时降级；也可手动选择流畅。流畅模式使用 6500 朵花、140 个环境光粒、48 个祝福粒子，关闭 Bloom 和阴影；细腻模式为 14500 朵花、360 个环境光粒、110 个祝福粒子。花朵用 InstancedMesh 合批，并通过顶点着色器实现风和扩散绽放。Bloom 加载失败时直接渲染，并保留程序化光晕。
-
-## 测试状态（2026-11-15）
-
-- 已验证：JavaScript 语法检查通过。静态检查确认四种模拟按钮接入不同动作，原有回忆文字保留，模型和 WASM 使用原有相对路径。
-- Palm：已实现花朵扩展和向外传播的发光波；浏览器动画实测未完成。
-- Pinch：已实现花朵沿弧线移向纪念中心并消失融入；浏览器动画实测未完成。
-- Point：已实现原有 Dear Mochi 卡片、背景虚化、关闭按钮/遮罩/Escape；浏览器交互实测未完成。
-- Fist：已实现向上移动并逐渐消散的祝福粒子；浏览器动画实测未完成。
-- 摄像头：保留 MediaPipe 初始化、识别及状态显示，加入更严格的伸展判断和稳定帧/触发锁；真人四种手势的准确率、权限/关闭/重试流程未验证。
-- 鼠标拖动、移动端布局、WebGL 着色器运行、Bloom、持续帧率、控制台无错误、GitHub Pages 部署均未完成浏览器验收。
-
-此前预览连接超时，随后 Computer Use 因无法可靠确认浏览器 URL 停止，不能将语法或静态检查当作视觉与交互验收。建议在允许摄像头后依次测试四种手势，每次将手移出画面再触发；再测试拖动边界、卡片关闭、流畅画质及关闭摄像头后的指示灯。
+The original November 15, 2026 verification covered syntax and static wiring only; browser and real webcam checks were incomplete at that time. See LOCALIZATION.md for the December English localization checks and remaining limitations.

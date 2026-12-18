@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#234d65"><title>Mochi's Garden · 思念之境</title><link rel="stylesheet" href="./garden.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#234d65"><title>The Last Goodbye | Mochi's Garden</title><link rel="stylesheet" href="./garden.css"></head>
 <body>
-<header><small>A PLACE FOR LOVE TO STAY</small><h1>Mochi's Garden</h1><p>风会记得，每一次温柔的陪伴。</p></header>
-<button id="start" class="glass">◉ 开启摄像头</button>
-<select id="quality" class="glass" aria-label="场景画质"><option value="auto">画质 · 自动</option><option value="high">画质 · 细腻</option><option value="low">画质 · 流畅</option></select>
-<video id="video" autoplay muted playsinline aria-label="手势识别预览"></video><div id="handDot"></div>
-<div id="debug" class="glass" role="status">○ 手势追踪未开启 · 可使用下方按钮</div>
-<div id="notice" aria-live="polite">在花海里停一会儿，让思念轻轻发光。</div>
-<nav id="controls" class="glass" aria-label="手势模拟工具栏"><div class="grid">
-<button data-g="palm"><b>✋</b>花朵绽放<span>PALM · BLOOM</span></button>
-<button data-g="pinch"><b>🤏</b>捏合献花<span>PINCH · OFFER</span></button>
-<button data-g="point"><b>☝</b>打开回忆<span>POINT · MEMORY</span></button>
-<button data-g="fist"><b>✊</b>祝福光点<span>FIST · BLESS</span></button>
+<header><small>THE LAST GOODBYE</small><h1>Mochi's Garden</h1><p>Every gentle moment stays with us.</p></header>
+<button id="start" class="glass">◉ Enable Camera</button>
+<select id="quality" class="glass" aria-label="Garden quality"><option value="auto">Quality · Auto</option><option value="high">Quality · High</option><option value="low">Quality · Smooth</option></select>
+<video id="video" autoplay muted playsinline aria-label="Gesture camera preview"></video><div id="handDot" aria-hidden="true"></div>
+<div id="debug" class="glass" role="status">○ Camera off · Try the buttons below</div>
+<div id="interaction-status"><div id="notice" aria-live="polite">Bring Memories to Life Through Gestures</div><div id="state" role="status">Drag to explore · Try a gesture button</div></div>
+<nav id="controls" class="glass" aria-labelledby="gesture-title"><h2 id="gesture-title">Gesture Magic</h2><div class="grid">
+<button data-g="palm" aria-label="Open Palm — Bloom Flowers" title="Open Palm — Bloom Flowers"><b aria-hidden="true">✋</b>Bloom Flowers<span>Open Palm</span></button>
+<button data-g="pinch" aria-label="Pinch — Offer a Flower" title="Pinch — Offer a Flower"><b aria-hidden="true">🤏</b>Offer a Flower<span>Pinch</span></button>
+<button data-g="point" aria-label="Point — Reveal a Memory" title="Point — Reveal a Memory"><b aria-hidden="true">☝</b>Reveal a Memory<span>Point</span></button>
+<button data-g="fist" aria-label="Closed Fist — Send a Blessing" title="Closed Fist — Send a Blessing"><b aria-hidden="true">✊</b>Send a Blessing<span>Closed Fist</span></button>
 </div></nav>
-<div id="state" role="status">拖动探索花园 · 触摸按钮体验手势</div><div id="caption">Always here, softly blooming.</div>
-<div id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" aria-hidden="true"><article class="card"><small>A MOMENT, FOREVER</small><div class="cat">🐈</div><h2 id="memory-title">Dear Mochi</h2><p>记得那个阳光落在你耳朵上的下午。</p><button id="close-memory">返回花园</button></article></div>
+<div id="caption">Always here, softly blooming.</div>
+<div id="memory" role="dialog" aria-modal="true" aria-labelledby="memory-title" aria-hidden="true"><article class="card"><small>A MOMENT, FOREVER</small><div class="cat" role="img" aria-label="A cat in memory of Mochi">🐈</div><h2 id="memory-title">Dear Mochi</h2><p>I remember that afternoon when sunlight fell on your ears.</p><button id="close-memory">Return to the Garden</button></article></div>
 <script type="module" src="./garden.js"></script>
 </body></html>

@@ -49,20 +49,20 @@ const birds=[];for(let i=0;i<16;i++){const bird=new T.Group();const wings=[];for
 // Broad translucent shafts, kept dim to avoid neon or overexposure.
 for(let i=0;i<3;i++){const shaft=mesh(new T.ConeGeometry(3.8,40,24,1,true),new T.MeshBasicMaterial({color:'#d9f6ff',transparent:true,opacity:.018,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}),-15+i*7,15,-18-i*7);shaft.rotation.z=-.42;}
 const debug=$('#debug'),dot=$('#handDot'),notice=$('#notice'),video=$('#video'),state=$('#state');
-const labels={palm:'花朵绽放',pinch:'捏合献花',point:'打开回忆',fist:'祝福光点'};
+const labels={palm:'Open Palm — Bloom Flowers',pinch:'Pinch — Offer a Flower',point:'Point — Reveal a Memory',fist:'Closed Fist — Send a Blessing'};
 function closeMemory(){$('#memory').classList.remove('open');document.body.classList.remove('remembering');$('#memory').setAttribute('aria-hidden','true');$('[data-g="point"]').focus();}
 $('#close-memory').onclick=closeMemory;$('#memory').onclick=e=>{if(e.target===$('#memory'))closeMemory()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMemory();if(e.key==='Tab'&&$('#memory').classList.contains('open')){e.preventDefault();$('#close-memory').focus();}});
 function action(g){if(!labels[g])return;closeMemory();const now=performance.now()/1000;focus=1;document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('active',b.dataset.g===g));
-if(g==='palm'){waveStart=now;notice.textContent='掌心轻启，想念在花海间层层绽放。';}
-if(g==='pinch'){if(offerings.length>=6){scene.remove(offerings[0].o);offerings.shift();}const o=mesh(flowers.geometry,flowerMat.clone(),-3,2,6);o.scale.setScalar(2);offerings.push({o,start:now});notice.textContent='献上一朵微光，让陪伴留在这里。';}
-if(g==='point'){$('#memory').classList.add('open');$('#memory').setAttribute('aria-hidden','false');document.body.classList.add('remembering');$('#close-memory').focus();notice.textContent='那些细小而温暖的时光，一直都在。';}
-if(g==='fist'){blessingStart=now;while(blessings.children.length)blessings.remove(blessings.children[0]);for(let i=0;i<(low?48:110);i++){const p=new T.Sprite(new T.SpriteMaterial({map:glow,color:i%3?'#bdeeff':'#fff1cf',transparent:true,depthWrite:false,blending:T.AdditiveBlending}));const a=rand()*6.28,r=rand()*2;p.position.set(Math.cos(a)*r,.4+rand(),Math.sin(a)*r);p.userData={x:p.position.x,z:p.position.z,speed:.6+rand()*.8};p.scale.setScalar(.14+rand()*.13);blessings.add(p);}notice.textContent='愿每一份思念，都化作向上的星光。';}state.textContent='当前手势 · '+labels[g];}
+if(g==='palm'){waveStart=now;notice.textContent='Open your palm and let memories bloom.';}
+if(g==='pinch'){if(offerings.length>=6){scene.remove(offerings[0].o);offerings.shift();}const o=mesh(flowers.geometry,flowerMat.clone(),-3,2,6);o.scale.setScalar(2);offerings.push({o,start:now});notice.textContent='A flower of light, a little love left here.';}
+if(g==='point'){$('#memory').classList.add('open');$('#memory').setAttribute('aria-hidden','false');document.body.classList.add('remembering');$('#close-memory').focus();notice.textContent='Those small, warm moments are always with us.';}
+if(g==='fist'){blessingStart=now;while(blessings.children.length)blessings.remove(blessings.children[0]);for(let i=0;i<(low?48:110);i++){const p=new T.Sprite(new T.SpriteMaterial({map:glow,color:i%3?'#bdeeff':'#fff1cf',transparent:true,depthWrite:false,blending:T.AdditiveBlending}));const a=rand()*6.28,r=rand()*2;p.position.set(Math.cos(a)*r,.4+rand(),Math.sin(a)*r);p.userData={x:p.position.x,z:p.position.z,speed:.6+rand()*.8};p.scale.setScalar(.14+rand()*.13);blessings.add(p);}notice.textContent='May every memory rise as a gentle light.';}state.textContent='Gesture · '+labels[g];}
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>action(b.dataset.g));
 let angle=0,pitch=.22,down=null;renderer.domElement.onpointerdown=e=>{down={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)};renderer.domElement.onpointermove=e=>{if(!down)return;angle=T.MathUtils.clamp(angle+(e.clientX-down.x)*.003,-.85,.85);pitch=T.MathUtils.clamp(pitch+(e.clientY-down.y)*.001,.12,.39);down={x:e.clientX,y:e.clientY}};renderer.domElement.onpointerup=renderer.domElement.onpointercancel=()=>down=null;
 function setQuality(q){quality=q;low=q==='low'||(q==='auto'&&innerWidth<700);flowers.count=low?6500:maxFlowers;pg.setDrawRange(0,low?140:moteCount);renderer.setPixelRatio(Math.min(devicePixelRatio,low?1:1.5));renderer.shadowMap.enabled=!low;sun.castShadow=!low;if(composer)composer.setSize(innerWidth,innerHeight);$('#quality').value=q;}
 $('#quality').onchange=e=>setQuality(e.target.value);setQuality('auto');
 async function initBloom(){try{const [{EffectComposer},{RenderPass},{UnrealBloomPass}]=await Promise.all([import('https://esm.sh/three@0.169.0/examples/jsm/postprocessing/EffectComposer.js'),import('https://esm.sh/three@0.169.0/examples/jsm/postprocessing/RenderPass.js'),import('https://esm.sh/three@0.169.0/examples/jsm/postprocessing/UnrealBloomPass.js')]);composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));bloomPass=new UnrealBloomPass(new T.Vector2(innerWidth,innerHeight),.3,.55,1.05);composer.addPass(bloomPass);composer.setSize(innerWidth,innerHeight);}catch(e){console.warn('Bloom unavailable; using native glow sprites.',e);}}initBloom();
-let last=0,slowFrames=0;function frame(ms){requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(t-last,.05);if(last&&dt>.034&&quality==='auto')slowFrames++;else slowFrames=Math.max(0,slowFrames-1);if(slowFrames>180&&!low){setQuality('low');state.textContent='已切换流畅画质 · 可手动调整';}last=t;uniforms.time.value=reduced?0:t;const age=t-waveStart,r=age*4;uniforms.wave.value=age<9?r:-100;wave.visible=age<9;wave.scale.setScalar(Math.max(.01,r));wave.position.y=height(0,0)+.05;wave.material.opacity=Math.max(0,.35*(1-age/9));
+let last=0,slowFrames=0;function frame(ms){requestAnimationFrame(frame);const t=ms/1000,dt=Math.min(t-last,.05);if(last&&dt>.034&&quality==='auto')slowFrames++;else slowFrames=Math.max(0,slowFrames-1);if(slowFrames>180&&!low){setQuality('low');state.textContent='Switched to Smooth quality · Adjust above';}last=t;uniforms.time.value=reduced?0:t;const age=t-waveStart,r=age*4;uniforms.wave.value=age<9?r:-100;wave.visible=age<9;wave.scale.setScalar(Math.max(.01,r));wave.position.y=height(0,0)+.05;wave.material.opacity=Math.max(0,.35*(1-age/9));
 halo.rotation.y=t*.12;aura.material.opacity=.32+Math.sin(t*.7)*.06;focus*=Math.exp(-dt*.8);
 for(let i=0;i<moteCount;i++){coords[i*3+1]+=dt*(reduced?0:.06);if(coords[i*3+1]>9)coords[i*3+1]=.1;}pg.attributes.position.needsUpdate=true;
 offerings.forEach(f=>{const u=Math.min(1,(t-f.start)/4),ease=u*u*(3-2*u);f.o.position.set(-3*(1-ease),height(0,0)+.65+Math.sin(u*Math.PI)*1.8,6*(1-ease));f.o.rotation.y=t*.7;f.o.scale.setScalar(2-u*1.3);});for(let i=offerings.length-1;i>=0;i--)if(t-offerings[i].start>5){scene.remove(offerings[i].o);offerings[i].o.material.dispose();offerings.splice(i,1);heartLight.intensity=12;}
@@ -94,7 +94,7 @@ function classify(l) {
 
   const palmSize = Math.max(d(0, 9), 0.06);
 
-  // 根据手指尖到手腕、关节的距离判断伸展
+  // Check extension using fingertip, wrist and joint distances.
   function extended(tip, pip, mcp) {
     const wristRatio = d(tip, 0) / Math.max(d(pip, 0), 0.001);
     const jointRatio = d(tip, mcp) / Math.max(d(pip, mcp), 0.001);
@@ -109,7 +109,7 @@ function classify(l) {
   const fingers = [index, middle, ring, pinky];
   const openCount = fingers.filter(Boolean).length;
 
-  // 捏合：优先于其他手势判断
+  // Check Pinch before the other gestures.
   const pinchRatio = d(4, 8) / palmSize;
 
   if (pinchRatio < 0.30 && (middle || ring || pinky)) {
@@ -119,7 +119,7 @@ function classify(l) {
     };
   }
 
-  // 指向：食指伸直，其他手指最多一根被误判
+  // Point: index extended, allowing one other finger to be misclassified.
   if (index && [middle, ring, pinky].filter(Boolean).length <= 1) {
     return {
       name: 'point',
@@ -127,7 +127,7 @@ function classify(l) {
     };
   }
 
-  // 握拳：最多允许一根手指误判伸直
+  // Closed Fist: allow one finger to be misclassified as extended.
   if (openCount <= 1 && !index) {
     return {
       name: 'fist',
@@ -135,7 +135,7 @@ function classify(l) {
     };
   }
 
-  // 张掌
+  // Open Palm
   if (openCount === 4) {
     return {
       name: 'palm',
@@ -156,7 +156,7 @@ function loadScript(url,timeout=18000){
     const s=document.createElement('script');
     let done=false;
     const timer=setTimeout(
-      ()=>finish(new Error('加载超时：'+url)),
+      ()=>finish(new Error('Loading timed out: '+url)),
       timeout
     );
 
@@ -169,7 +169,7 @@ function loadScript(url,timeout=18000){
     }
 
     s.onload=()=>finish();
-    s.onerror=()=>finish(new Error('脚本下载失败：'+url));
+    s.onerror=()=>finish(new Error('Could not load script: '+url));
     s.src=url;
     document.head.appendChild(s);
   });
@@ -182,15 +182,15 @@ async function loadVision() {
     document.baseURI
   ).href;
 
-  debug.textContent = '正在加载 MediaPipe ES Module…';
+  debug.textContent = 'Loading the gesture engine…';
 
   const mp = await import(url);
 
   if (!mp.HandLandmarker || !mp.FilesetResolver) {
-    throw new Error('MediaPipe 模块缺少 HandLandmarker 或 FilesetResolver');
+    throw new Error('The gesture engine is missing a required component.');
   }
 
-  debug.textContent = 'MediaPipe 模块加载成功';
+  debug.textContent = 'Gesture engine loaded';
 
   return mp;
 }
@@ -198,7 +198,22 @@ async function loadVision() {
 
 function stopCamera(){
   trackingActive=false;cancelAnimationFrame(trackRAF);video.srcObject?.getTracks().forEach(t=>t.stop());video.srcObject=null;video.style.display='none';dot.style.display='none';detector?.close();detector=null;previous=-1;candidate='';count=0;latched=null;
-  document.querySelector('#start').textContent='◉ 开启摄像头';debug.textContent='○ 手势追踪已关闭';
+  document.querySelector('#start').textContent='◉ Enable Camera';debug.textContent='○ Camera off · Try the buttons below';
+}
+function cameraErrorMessage(error){
+  const messages={
+    NotAllowedError:'Camera access was denied. Allow it in your browser settings and try again.',
+    PermissionDeniedError:'Camera access was denied. Allow it in your browser settings and try again.',
+    NotFoundError:'No camera was found. Connect a camera and try again.',
+    DevicesNotFoundError:'No camera was found. Connect a camera and try again.',
+    NotReadableError:'The camera is unavailable. Close other apps using it and try again.',
+    TrackStartError:'The camera is unavailable. Close other apps using it and try again.',
+    OverconstrainedError:'This camera does not support the requested video settings.',
+    SecurityError:'Camera access requires HTTPS or localhost.',
+    AbortError:'Camera startup was interrupted. Please try again.'
+  };
+  if(!window.isSecureContext)return 'Camera access requires HTTPS or localhost.';
+  return messages[error?.name]||'Could not start gesture recognition. Check your connection and try again.';
 }
 async function start(){
   if(starting)return;
@@ -206,12 +221,12 @@ async function start(){
   starting=true;
   const b=document.querySelector('#start');
   b.disabled=true;
-  state.textContent='正在申请权限并加载模型…';
-  debug.textContent='加载 MediaPipe…';
+  state.textContent='Allow camera access to enable gestures…';
+  debug.textContent='Preparing gesture recognition…';
 
   try{
     if(!navigator.mediaDevices?.getUserMedia){
-      throw Error('请通过 HTTPS 打开网页并允许相机权限');
+      throw Error('Open this page over HTTPS or localhost and allow camera access.');
     }
 
     const stream=await navigator.mediaDevices.getUserMedia({
@@ -229,13 +244,13 @@ async function start(){
 
     const mp=await loadVision();
 
-    debug.textContent='手势引擎已加载 · 正在初始化本地 WASM';
+    debug.textContent='Gesture engine loaded · Preparing local runtime…';
 
     const files=await mp.FilesetResolver.forVisionTasks(
       new URL('./mediapipe/wasm/',document.baseURI).href
     );
 
-    debug.textContent='WASM 已就绪 · 正在加载本地手部模型';
+    debug.textContent='Runtime ready · Loading the hand model…';
 
     detector=await mp.HandLandmarker.createFromOptions(files,{
       baseOptions:{
@@ -252,18 +267,19 @@ async function start(){
       minTrackingConfidence:.45
     });
 
-    state.textContent='模型已加载：把整只手放在前置摄像头画面中央';
-    debug.textContent='模型已就绪 · 等待手部';
-    b.textContent='◉ 关闭摄像头';
+    state.textContent='Ready · Center your whole hand in the camera preview';
+    debug.textContent='○ Ready · Waiting for a hand';
+    b.textContent='◉ Disable Camera';
     trackingActive=true; b.disabled=false; latched=null;
     trackRAF=requestAnimationFrame(track);
 
   }catch(e){
     stopCamera();
-    state.textContent='识别未启动：'+e.message+'。模拟按钮仍可使用';
-    debug.textContent='启动失败：'+e.message;
+    const message=cameraErrorMessage(e);
+    state.textContent=message+' You can still use the gesture buttons.';
+    debug.textContent='Camera unavailable · '+message;
     b.disabled=false;
-    b.textContent='重试摄像头';
+    b.textContent='Retry Camera';
   }finally{starting=false;}
 }
 
@@ -297,17 +313,17 @@ function track(){
         }
 
         debug.textContent=
-          '✓ 已检测到手部\n'+
-          '当前手势：'+(g||'过渡动作')+
-          ' · 连续 '+count+' 帧\n'+
+          '✓ Hand detected\n'+
+          'Gesture: '+(labels[g]||'Transition')+
+          ' · Stable for '+count+' frames\n'+
           reading.details+
-          '\n识别帧：'+detected;
+          '\nFrames tracked: '+detected;
 
         if(g && count >= 5 && g!==latched && performance.now() - lastAt > 1200){
           action(g);
           latched=g;
           lastAt=performance.now();
-          debug.textContent+='\n✓ 已触发花园动画';
+          debug.textContent+='\n✓ Garden animation activated';
         }
 
       }else{
@@ -315,12 +331,13 @@ function track(){
         count=0;latched=null;
         dot.style.display='none';
         debug.textContent=
-          '未检测到手 · 请让整只手进入镜头\n'+
-          '光线充足，手距约30–60cm';
+          'No hand detected · Show your whole hand\n'+
+          'Use good lighting and stay 30–60 cm away';
       }
 
     }catch(e){
-      debug.textContent='追踪错误：'+e.message;
+      debug.textContent='Tracking paused · Disable the camera and try again.';
+      console.warn('Gesture tracking failed.',e);
     }
   }
 

@@ -1,1 +1,23 @@
-V5: MediaPipe 引擎本地托管版。先在 Windows 解压本 ZIP，在文件夹里右键 download_assets.ps1 用 PowerShell 运行；如无法运行，在 PowerShell 中进入文件夹执行： powershell -ExecutionPolicy Bypass -File .\download_assets.ps1 。脚本下载 6 个依赖文件到 mediapipe 文件夹（需要电脑能连接 jsDelivr 和 Google Storage）。完成后把 index.html 和整个 mediapipe 文件夹上传 GitHub 仓库根目录，不能只上传 ZIP。部署后在手机打开 ?v=5。注意：本环境无法联网下载这 6 个资源，所以压缩包不包含它们；下载成功后才能使用摄像头手势识别。
+The Last Goodbye — Mochi's Garden
+
+Run locally: node serve.cjs
+Open http://127.0.0.1:8080 in a modern browser with WebGL enabled.
+If port 8080 is already in use, stop your other preview server first.
+
+Publish the repository root through the existing GitHub Pages configuration.
+Keep index.html, garden.css, garden.js and the complete mediapipe directory together.
+Camera gestures require HTTPS or localhost and permission to use the camera.
+Three.js and optional Bloom modules load from esm.sh and require an internet connection.
+The MediaPipe module, WASM runtime and hand model are served from local relative paths.
+
+Use the Gesture Magic buttons or show a gesture to the camera:
+Open Palm — Bloom Flowers
+Pinch — Offer a Flower
+Point — Reveal a Memory
+Closed Fist — Send a Blessing
+
+Drag the garden to rotate the view. Close a memory with Return to the Garden,
+Escape, or the surrounding backdrop. Choose Smooth quality for slower devices.
+
+Run localization and camera-flow checks: node tests/localization.cjs
+See REDESIGN.md for preservation notes and LOCALIZATION.md for current test results.
